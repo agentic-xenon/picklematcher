@@ -1,5 +1,34 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<img src="public/icon.svg" width="64" height="64" alt="">
 
 # Picklematcher
 
-Created in [T3 Code](https://t3.codes).
+Fair pickleball pairings for a group that has just turned up at the courts. Set the courts and players, press Start, and tap **New round** each time games finish.
+
+- Doubles and singles
+- Even turns: fewest games plays first, then longest wait
+- New partners first, then new opponents
+- Fixed pairs, late arrivals, early leavers, courts opening or closing mid-session
+- Reshuffle a round, or tap two players to swap them, with undo
+- Reads rounds aloud, three text sizes, past sessions
+- Installable, and works offline after the first visit
+
+## Run
+
+```sh
+npm start   # http://localhost:5173
+npm test
+```
+
+There are no dependencies and no build step.
+
+## Deploy
+
+`.github/workflows/pages.yml` tests and publishes `public/` to GitHub Pages on every push to `main`. Turn it on once under **Settings > Pages > Source: GitHub Actions**. Any other static host works too, as long as it serves HTTPS (needed for offline use and installing).
+
+## Layout
+
+- `public/engine.js`: pairing logic, pure functions, covered by `test/`
+- `public/app.js`: screens, state and events
+- `public/sw.js`: offline cache
+
+Everything is stored in the browser's `localStorage`. Nothing is sent to a server, so sessions do not sync between devices.
