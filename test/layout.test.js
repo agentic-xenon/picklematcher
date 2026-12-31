@@ -10,11 +10,14 @@ import { chromium } from 'playwright-core';
 const WIDTHS = [280, 320, 360, 412];
 // `root` is the browser's font size setting; `boost` enlarges drawn text without
 // changing rem or em, as phone accessibility settings can.
+const WIDE = 'Verdana, "DejaVu Sans", sans-serif';
 const TEXT = [
   { name: 'default text', root: 16 },
   { name: 'large text', root: 24 },
   { name: 'largest text', root: 32 },
   { name: 'boosted text', root: 16, boost: 160 },
+  { name: 'largest text in a wide font', root: 32, font: WIDE },
+  { name: 'boosted text in a wide font', root: 16, boost: 160, font: WIDE },
 ];
 
 let server;
@@ -61,10 +64,11 @@ test('narrow screens and large text', { concurrency: 4 }, async (t) => {
     try {
       const page = await context.newPage();
       page.setDefaultTimeout(5_000);
-      await page.addInitScript(({ root, boost }) => {
+      await page.addInitScript(({ root, boost, font }) => {
         addEventListener('DOMContentLoaded', () => {
           document.documentElement.style.fontSize = `${root}px`;
           if (boost) document.documentElement.style.setProperty('-webkit-text-size-adjust', `${boost}%`);
+          if (font) document.body.style.fontFamily = font;
         });
       }, text);
       const found = [];
