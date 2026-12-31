@@ -16,10 +16,11 @@ Fair pickleball pairings for a group that has just turned up at the courts. Set 
 
 ```sh
 npm start   # http://localhost:5173
-npm test
+npm install # once, for the tests
+npm test    # layout tests use your installed Chrome
 ```
 
-There are no dependencies and no build step.
+The app has no dependencies and no build step. `playwright-core` is only used by the tests.
 
 ## Deploy
 
@@ -30,5 +31,6 @@ There are no dependencies and no build step.
 - `public/engine.js`: pairing logic, pure functions, covered by `test/`
 - `public/app.js`: screens, state and events
 - `public/sw.js`: offline cache
+- `test/layout.test.js`: checks every screen for cropped or overlapping controls on narrow screens and with enlarged text
 
 Everything is stored in the browser's `localStorage`. Nothing is sent to a server, so sessions do not sync between devices.

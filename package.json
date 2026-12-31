@@ -2,9 +2,14 @@
   "name": "picklematcher",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server.js",
     "test": "node --test"
+  },
+  "devDependencies": {
+    "playwright-core": "1.50.0"
   }
 }

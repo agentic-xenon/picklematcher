@@ -13,9 +13,9 @@ const types = {
   '.png': 'image/png',
   '.webmanifest': 'application/manifest+json',
 };
-const port = Number(process.env.PORT) || 5173;
+const port = Number(process.env.PORT ?? 5173);
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   try {
     const { pathname } = new URL(req.url, 'http://localhost');
     const file = normalize(join(root, decodeURIComponent(pathname.replace(/\/$/, '/index.html'))));
@@ -26,4 +26,5 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end('Not found');
   }
-}).listen(port, () => console.log(`Picklematcher: http://localhost:${port}`));
+});
+server.listen(port, () => console.log(`Picklematcher: http://localhost:${server.address().port}`));
