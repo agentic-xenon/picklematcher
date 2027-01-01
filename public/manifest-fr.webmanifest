@@ -1,0 +1,15 @@
+{
+  "lang": "fr-CA",
+  "name": "Picklematcher",
+  "short_name": "Picklematcher",
+  "description": "Des équipes de pickleball équitables pour un groupe, en quelques secondes.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d3b2c",
+  "theme_color": "#0d3b2c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

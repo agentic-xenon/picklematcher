@@ -1,11 +1,12 @@
 // Network first so updates arrive; cache fallback so it works courtside with no signal.
-const CACHE = 'picklematcher-v1';
-const FILES = ['./', 'styles.css', 'app.js', 'engine.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'picklematcher-v2';
+const FILES = ['./', 'styles.css', 'app.js', 'engine.js', 'i18n.js', 'manifest.webmanifest', 'manifest-fr.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
 });
+// Other apps share this web address: only ever remove this app's own old caches.
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
