@@ -136,7 +136,7 @@ dialog::backdrop { background: rgb(4 20 14 / .75); }
 /* Fields take a line of their own before they crop a long name or hint. */
 .people .field { flex-basis: calc(10.25rem * var(--boost)); }
 .addrow .field { flex-basis: calc(11.5rem * var(--boost)); }
-.pick .field { flex-basis: calc(9.7rem * var(--boost)); }
+.pick .field { flex-basis: calc(10.5rem * var(--boost)); }
 .field { flex: 1 1 7.5rem; font-size: max(16px / var(--boost), min(1rem, 9cqw / var(--boost))); min-width: 0; min-height: 46px; padding: 0 12px; border-radius: 8px; border: 1.5px solid var(--edge); background: var(--surround-low); }
 textarea.field { width: 100%; height: 130px; padding: 10px 12px; margin: 8px 0; resize: vertical; }
 .field::placeholder { color: var(--muted); }

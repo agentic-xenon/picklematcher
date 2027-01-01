@@ -10,6 +10,7 @@ import { NAMES, useBrowser } from './browser.js';
 const WIDE = 'Verdana, "DejaVu Sans", sans-serif';
 const TEXT = [
   { name: 'default text', root: 16 },
+  { name: 'default text in a wide font', root: 16, font: WIDE },
   { name: 'large text', root: 24 },
   { name: 'largest text', root: 32 },
   { name: 'boosted text', root: 16, boost: 160 },
@@ -54,7 +55,9 @@ function findProblems(width) {
     probe.textContent = el.matches('select') ? el.selectedOptions[0].text : el.value || el.placeholder;
     // The computed size already includes any text boost.
     probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${style.font};-webkit-text-size-adjust:none`;
-    return { probe, has: el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - (el.matches('select') ? 16 : 0) };
+    // Not clientWidth: Chrome already leaves the padding out of it for text fields.
+    const edges = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'].reduce((sum, k) => sum + parseFloat(style[k]), 0);
+    return { probe, has: el.getBoundingClientRect().width - edges - (el.matches('select') ? 16 : 0) };
   });
   document.body.append(...probes.map((p) => p.probe));
   for (const { probe, has } of probes) {
